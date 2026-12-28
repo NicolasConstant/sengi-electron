@@ -82,6 +82,7 @@
             "target": [
                 "AppImage",
                 "deb",
+                "flatpak",
                 "snap"
             ],
             "category": "Network"
