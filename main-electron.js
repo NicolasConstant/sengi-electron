@@ -81,7 +81,6 @@ function createWindow() {
             nodeIntegrationInWorker: false,
             nodeIntegrationInSubFrames: false,
             contextIsolation: true, // protect against prototype pollution
-            enableRemoteModule: false, // turn off remote
             preload: join(__dirname.replace('app.asar', ''), "preload.js") // use a preload script
         }
         // webPreferences: {
@@ -669,7 +668,7 @@ if (!gotTheLock) {
     // This method will be called when Electron has finished
     // initialization and is ready to create browser windows.
     // Some APIs can only be used after this event occurs.
-    app.on("ready", createWindow);
+    app.whenReady().then(createWindow);
 }
 
 // Quit when all windows are closed.
