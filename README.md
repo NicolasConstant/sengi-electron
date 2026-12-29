@@ -10,4 +10,4 @@ This project is licensed under the AGPLv3 License - see [LICENSE](https://github
 
 ## Dependencies 
 
-[Electron 23](https://github.com/electron/electron)
+[Electron](https://github.com/electron/electron)
