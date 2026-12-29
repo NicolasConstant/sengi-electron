@@ -1,0 +1,43 @@
+name: Deploy
+
+on:
+    push:
+        branches: [master]
+
+jobs:
+    build:
+        runs-on: ${{ matrix.os }}
+
+        strategy:
+            matrix:
+                os: [macos-latest, ubuntu-latest, windows-latest]
+
+        steps:
+            - name: Check out Git repository
+              uses: actions/checkout@v4
+
+            - name: Install Node.js, NPM and Yarn
+              uses: actions/setup-node@v4
+              with:
+                  node-version: 26
+
+            - name: Install Flatpak build tools
+              if: runner.os == 'Linux'
+              run: |
+                  sudo apt-get update
+                  sudo apt-get install -y flatpak flatpak-builder fuse3
+                  flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+
+            - name: Install dependencies
+              run: npm ci
+
+            - name: Build/release Electron app
+              run: npx electron-builder --publish onTagOrDraft
+              env:
+                  GH_TOKEN: ${{ secrets.token }}
+                  
+            - name: Upload snap to the store (edge channel)
+              if: runner.os == 'Linux'
+              run: snapcraft upload release/*.snap --release edge
+              env:
+                  SNAPCRAFT_STORE_CREDENTIALS: ${{ secrets.SNAPCRAFT_STORE_CREDENTIALS }}
