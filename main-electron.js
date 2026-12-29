@@ -40,7 +40,6 @@ function createWindow() {
     });
 
     ipcMain.on("detectLang", (event, args) => {
-        console.warn(args);
         let detected = lngDetector.detect(args, 2);
         win.webContents.send("detectedLang", detected);
     });
