@@ -111,7 +111,6 @@ function createWindow() {
     applyAutohideSettings();
 
     const sengiUrl = "https://sengi.nicolas-constant.com";
-    //const sengiUrl = "https://11dd-107-159-22-16.ngrok-free.app";
     win.loadURL(sengiUrl);
 
     const template = [
