@@ -12,6 +12,8 @@ const lngDetector = new LanguageDetect();
 lngDetector.setLanguageType("iso2");
 let menuAutohide = settings.getSync('menuAutohide') || false;
 
+ipcMain.handle("getVersion", () => app.getVersion());
+
 if (process.env.NODE_ENV !== 'development') {
     globalAny.__static = require('path').join(__dirname, '/assets/icons').replace(/\\/g, '\\\\');
 }
