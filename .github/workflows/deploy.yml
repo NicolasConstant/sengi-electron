@@ -9,6 +9,7 @@ jobs:
         runs-on: ${{ matrix.os }}
 
         strategy:
+            fail-fast: false
             matrix:
                 os: [macos-latest, ubuntu-latest, windows-latest]
 
@@ -35,6 +36,10 @@ jobs:
               run: npx electron-builder --publish onTagOrDraft
               env:
                   GH_TOKEN: ${{ secrets.token }}
+                              
+            - name: Set up Snapcraft
+              if: runner.os == 'Linux'
+              uses: canonical/craft-actions/snapcraft/setup@v1
                   
             - name: Upload snap to the store (edge channel)
               if: runner.os == 'Linux'
