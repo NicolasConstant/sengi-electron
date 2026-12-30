@@ -12,6 +12,8 @@ const lngDetector = new LanguageDetect();
 lngDetector.setLanguageType("iso2");
 let menuAutohide = settings.getSync('menuAutohide') || false;
 
+ipcMain.handle("getVersion", () => app.getVersion());
+
 if (process.env.NODE_ENV !== 'development') {
     globalAny.__static = require('path').join(__dirname, '/assets/icons').replace(/\\/g, '\\\\');
 }
@@ -38,7 +40,6 @@ function createWindow() {
     });
 
     ipcMain.on("detectLang", (event, args) => {
-        console.warn(args);
         let detected = lngDetector.detect(args, 2);
         win.webContents.send("detectedLang", detected);
     });
@@ -110,7 +111,6 @@ function createWindow() {
     applyAutohideSettings();
 
     const sengiUrl = "https://sengi.nicolas-constant.com";
-    //const sengiUrl = "https://11dd-107-159-22-16.ngrok-free.app";
     win.loadURL(sengiUrl);
 
     const template = [
