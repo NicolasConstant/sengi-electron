@@ -7,6 +7,13 @@ const {
 // the ipcRenderer without exposing the entire object
 contextBridge.exposeInMainWorld(
     "api", {
+        invoke: (channel) => {
+            // whitelist channels
+            let validChannels = ["getVersion"];
+            if (validChannels.includes(channel)) {
+                return ipcRenderer.invoke(channel);
+            }
+        },
         send: (channel, data) => {
             // whitelist channels
             let validChannels = ["changeSpellchecker", "detectLang"];
